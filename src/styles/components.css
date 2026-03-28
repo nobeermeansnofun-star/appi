@@ -1,0 +1,531 @@
+/* ─────────────────────────────────────────────
+   COMPONENTS.CSS
+   Clases CSS reutilizables para componentes.
+   Todos los colores usan variables de --c-* 
+   definidas en useTheme.js.
+───────────────────────────────────────────── */
+
+/* ── Tarjetas ── */
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.card--secondary {
+  background: var(--c-surface2);
+  border: 1px solid var(--c-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+/* ── Botones ── */
+.btn-primary {
+  background: var(--c-accent);
+  border: none;
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--c-bg);
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.15s;
+}
+.btn-primary:disabled {
+  background: var(--c-surface2);
+  color: var(--c-grayDim);
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--c-gray);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-danger {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--c-red) 40%, transparent);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-red);
+  cursor: pointer;
+  font-family: inherit;
+  width: 100%;
+}
+
+/* ── Pills (filtros / etiquetas) ── */
+.pill {
+  border: 1px solid var(--c-border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  background: transparent;
+  color: var(--c-gray);
+  font-weight: 400;
+  transition: all 0.15s;
+}
+.pill.active {
+  border-color: var(--c-accent);
+  background: color-mix(in srgb, var(--c-accent) 13%, transparent);
+  color: var(--c-accent);
+  font-weight: 600;
+}
+
+/* ── Inputs ── */
+.input {
+  background: var(--c-surface2);
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  padding: 13px 16px;
+  color: var(--c-text);
+  font-size: 16px;
+  outline: none;
+  width: 100%;
+  font-family: inherit;
+  -webkit-appearance: none;
+}
+.input::placeholder {
+  color: var(--c-grayDim);
+}
+
+.input-sm {
+  background: var(--c-surface2);
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--c-text);
+  font-size: 14px;
+  outline: none;
+  font-family: inherit;
+}
+
+/* ── Field label ── */
+.field-label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--c-gray);
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* ── Bottom sheet ── */
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: flex-end;
+  z-index: 400;
+}
+
+.sheet-panel {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--c-surface);
+  border-radius: 20px 20px 0 0;
+  padding: 0 0 40px;
+  max-height: 93vh;
+  overflow-y: auto;
+  animation: sheetUp 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.sheet-handle {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 4px;
+}
+
+.sheet-handle-bar {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--c-border);
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 20px 16px;
+}
+
+.sheet-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--c-text);
+}
+
+.sheet-close {
+  background: var(--c-surface2);
+  border: none;
+  color: var(--c-gray);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+}
+
+.sheet-body {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--c-surface2);
+  border: 1px solid color-mix(in srgb, var(--c-accent) 27%, transparent);
+  color: var(--c-text);
+  border-radius: 14px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 998;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: toastIn 0.3s ease;
+  white-space: nowrap;
+  max-width: 90vw;
+}
+
+/* ── Checkbox personalizado ── */
+.checkbox {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--c-border);
+  background: var(--c-surface2);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.checkbox.checked {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+}
+
+/* ── Progress bar ── */
+.progress-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--c-surface2);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--c-accent);
+  transition: width 0.5s ease;
+}
+
+/* ── Stat card ── */
+.stat-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 14px;
+  padding: 14px 10px;
+  text-align: center;
+}
+.stat-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--c-accent);
+  margin-bottom: 2px;
+}
+.stat-label {
+  font-size: 9px;
+  color: var(--c-gray);
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+.stat-sub {
+  font-size: 10px;
+  color: var(--c-grayDim);
+}
+
+/* ── Hero card (puntos) ── */
+.hero-card {
+  background: var(--c-accent);
+  border-radius: 20px;
+  padding: 22px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-circle-1 {
+  position: absolute;
+  right: -20px;
+  top: -20px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+}
+.hero-circle-2 {
+  position: absolute;
+  right: 20px;
+  bottom: -30px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.06);
+}
+.hero-label {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.5);
+  font-weight: 600;
+  margin-bottom: 2px;
+  letter-spacing: 0.5px;
+}
+.hero-pts {
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--c-bg);
+  line-height: 1;
+}
+.hero-pts-unit {
+  font-size: 20px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+/* ── Bottom nav ── */
+.bottom-nav {
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-border);
+  display: flex;
+  flex-shrink: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  position: relative;
+}
+.nav-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 2px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-top: 2px solid transparent;
+  transition: border-color 0.15s;
+}
+.nav-btn.active {
+  border-top-color: var(--c-accent);
+}
+.nav-icon {
+  font-size: 18px;
+  margin-bottom: 3px;
+  opacity: 0.4;
+  transition: opacity 0.15s;
+}
+.nav-btn.active .nav-icon {
+  opacity: 1;
+}
+.nav-label {
+  font-size: 10px;
+  letter-spacing: 0.3px;
+  color: var(--c-gray);
+  font-weight: 400;
+}
+.nav-btn.active .nav-label {
+  color: var(--c-accent);
+  font-weight: 700;
+}
+
+/* ── FAB ── */
+.fab {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: var(--c-bg);
+  line-height: 1;
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--c-accent) 35%, transparent);
+  z-index: 10;
+  transition: transform 0.15s;
+}
+.fab:active {
+  transform: translateX(-50%) scale(0.94);
+}
+
+/* ── Sections ── */
+.section-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--c-text);
+  margin-bottom: 16px;
+}
+
+.section-label {
+  font-size: 12px;
+  color: var(--c-gray);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+/* ── Back header ── */
+.back-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--c-gray);
+  font-size: 24px;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1;
+}
+.back-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--c-text);
+}
+
+/* ── Toggle switch ── */
+.toggle {
+  width: 52px;
+  height: 30px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.toggle.on  { background: var(--c-accent); }
+.toggle.off { background: var(--c-surface2); }
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.2s;
+}
+.toggle.on  .toggle-thumb { left: 25px; }
+.toggle.off .toggle-thumb { left: 3px; }
+
+/* ── Color swatch ── */
+.color-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  outline: 3px solid transparent;
+  outline-offset: 2px;
+  transition: outline 0.15s;
+}
+.color-swatch.selected {
+  outline-color: var(--c-text);
+}
+
+/* ── Day picker ── */
+.day-picker {
+  display: flex;
+  gap: 5px;
+}
+.day-btn {
+  flex: 1;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--c-border);
+  background: transparent;
+  color: var(--c-gray);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.day-btn.active {
+  border-color: var(--c-accent);
+  background: color-mix(in srgb, var(--c-accent) 13%, transparent);
+  color: var(--c-accent);
+}
+
+/* ── Empty state ── */
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--c-gray);
+  font-size: 14px;
+}
+.empty-icon {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+/* ── Period toggle (Actividad) ── */
+.period-toggle {
+  background: var(--c-surface);
+  border-radius: 20px;
+  padding: 4px;
+  display: flex;
+  margin-bottom: 20px;
+}
+.period-btn {
+  flex: 1;
+  padding: 9px;
+  border-radius: 16px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+  background: transparent;
+  color: var(--c-gray);
+}
+.period-btn.active {
+  background: var(--c-accent);
+  color: var(--c-bg);
+}
